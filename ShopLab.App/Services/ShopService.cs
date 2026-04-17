@@ -1,6 +1,7 @@
 using log4net;
 using ShopLab.App.Models;
 using ShopLab.Module;
+using System.Diagnostics;
 
 namespace ShopLab.App.Services;
 
@@ -135,6 +136,9 @@ public sealed class ShopService
                         currentUser = null;
                         LogMethodCall(nameof(RunInteractiveConsole), "User logged out");
                         Console.WriteLine("Выход из пользователя.");
+                        break;
+                    case "15":
+                        RunParallelBenchmark();
                         break;
                     case "0":
                         Console.WriteLine("Завершение работы.");
@@ -389,6 +393,7 @@ public sealed class ShopService
         Console.WriteLine("12. Отчет по низким остаткам (менеджер)");
         Console.WriteLine("13. Запустить демо-сценарий");
         Console.WriteLine("14. Сменить пользователя");
+        Console.WriteLine("15. Сравнение отчётов (последовательно vs Parallel)");
         Console.WriteLine("0. Выход");
     }
 
@@ -533,5 +538,64 @@ public sealed class ShopService
     {
         var timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
         _logger.Error($"time={timestamp}; method={methodName}; details={description}; error={ex.Message}", ex);
+    }
+
+    private void RunParallelBenchmark()
+    {
+        Console.WriteLine("Введите объем мок-данных (например 200000):");
+        var count = ReadInt("records: ");
+        if (count <= 0)
+        {
+            Console.WriteLine("Размер выборки должен быть больше 0.");
+            return;
+        }
+
+        LogMethodCall(nameof(RunParallelBenchmark), $"Benchmark started with records={count}");
+        var data = MockSalesDataFactory.Generate(count);
+        var results = new List<ReportBenchmarkResult>();
+
+        results.Add(Measure("Оборот по продавцам",
+            () => ReportAlgorithms.TurnoverBySellerSequential(data),
+            () => ReportAlgorithms.TurnoverBySellerParallel(data)));
+
+        results.Add(Measure("Оборот по категориям",
+            () => ReportAlgorithms.TurnoverByCategorySequential(data),
+            () => ReportAlgorithms.TurnoverByCategoryParallel(data)));
+
+        results.Add(Measure("Топ товаров по количеству",
+            () => ReportAlgorithms.TopProductsByQuantitySequential(data),
+            () => ReportAlgorithms.TopProductsByQuantityParallel(data)));
+
+        Console.WriteLine();
+        Console.WriteLine("Сравнение времени выполнения (мс):");
+        Console.WriteLine("Алгоритм | Sequential | Parallel | Ускорение");
+        foreach (var row in results)
+        {
+            Console.WriteLine($"{row.Algorithm} | {row.SequentialMs} | {row.ParallelMs} | {row.SpeedupX:F2}x");
+        }
+
+        LogMethodCall(nameof(RunParallelBenchmark), $"Benchmark finished with records={count}");
+    }
+
+    private static ReportBenchmarkResult Measure(string algorithm, Action sequential, Action parallel)
+    {
+        var sw = Stopwatch.StartNew();
+        sequential();
+        sw.Stop();
+        var sequentialMs = sw.ElapsedMilliseconds;
+
+        sw.Restart();
+        parallel();
+        sw.Stop();
+        var parallelMs = sw.ElapsedMilliseconds;
+
+        var speedup = parallelMs == 0 ? 0m : Math.Round((decimal)sequentialMs / parallelMs, 2, MidpointRounding.AwayFromZero);
+        return new ReportBenchmarkResult
+        {
+            Algorithm = algorithm,
+            SequentialMs = sequentialMs,
+            ParallelMs = parallelMs,
+            SpeedupX = speedup
+        };
     }
 }
