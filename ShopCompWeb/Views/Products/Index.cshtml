@@ -1,0 +1,39 @@
+@model ProductsIndexViewModel
+@{
+    ViewData["Title"] = "Товары";
+}
+
+<h1>Номенклатура</h1>
+<form method="get" asp-action="Index" class="filter-row">
+    <div class="filter-cell">
+        <select name="categoryId" asp-items="ViewBag.CategoryFilter"></select>
+    </div>
+    <div class="filter-cell">
+        <input type="search" name="search" value="@Model.Search" placeholder="Поиск по названию или SKU" />
+    </div>
+    <div class="filter-cell">
+        <button type="submit" class="btn outline">Фильтр</button>
+    </div>
+    <div class="filter-cell push">
+        <a class="btn primary" asp-action="Create">Добавить товар</a>
+    </div>
+</form>
+
+<table class="data compact">
+    <thead>
+    <tr><th>SKU</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model.Products)
+    {
+        <tr>
+            <td>@p.Sku</td>
+            <td>@p.Name</td>
+            <td>@p.Category?.Name</td>
+            <td>@p.SalePrice.ToString("N2")</td>
+            <td>@p.StockQuantity</td>
+            <td><a asp-action="Edit" asp-route-id="@p.Id">Изменить</a> | <a asp-action="Delete" asp-route-id="@p.Id">Удалить</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

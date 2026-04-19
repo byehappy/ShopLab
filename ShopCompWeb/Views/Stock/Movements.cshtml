@@ -1,0 +1,53 @@
+@using ShopCompWeb.Data
+@model StockMovementsViewModel
+@{
+    ViewData["Title"] = "Движение";
+    var movements = ViewBag.Movements as IReadOnlyList<StockMovementEntity>;
+}
+
+<h1>Журнал движения</h1>
+<form asp-action="Movements" method="post" class="form-row">
+    <div class="field">
+        <label asp-for="From"></label>
+        <input asp-for="From" type="date" />
+    </div>
+    <div class="field">
+        <label asp-for="To"></label>
+        <input asp-for="To" type="date" />
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn primary">Показать</button>
+    </div>
+</form>
+
+@if (movements is not null)
+{
+    <table class="data compact">
+        <thead><tr><th>Время</th><th>Товар</th><th>Тип</th><th>Кол-во</th><th>Пользователь</th><th>Поставщик</th><th>Комментарий</th></tr></thead>
+        <tbody>
+        @foreach (var m in movements)
+        {
+            <tr>
+                <td>@m.OccurredAt.ToLocalTime()</td>
+                <td>@m.Product?.Name</td>
+                <td>@Label(m.Type)</td>
+                <td>@m.Quantity</td>
+                <td>@m.User?.Login</td>
+                <td>@m.Supplier?.Name</td>
+                <td>@m.Comment</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@functions {
+    private static string Label(MovementType t) => t switch
+    {
+        MovementType.Income => "Приход",
+        MovementType.Sale => "Продажа",
+        MovementType.ManualWriteOff => "Ручное списание",
+        MovementType.AutomaticWriteOff => "Автосписание",
+        _ => t.ToString()
+    };
+}

@@ -1,0 +1,14 @@
+@using ShopCompWeb.Infrastructure
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<h1>Профиль</h1>
+<dl class="profile">
+    <dt>Логин</dt>
+    <dd>@Context.Session.GetString(SessionKeys.Login)</dd>
+    <dt>ФИО</dt>
+    <dd>@Context.Session.GetString(SessionKeys.FullName)</dd>
+    <dt>Роль</dt>
+    <dd>@Context.Session.GetString(SessionKeys.Role)</dd>
+</dl>

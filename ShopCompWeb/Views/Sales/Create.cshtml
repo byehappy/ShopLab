@@ -1,0 +1,20 @@
+@model SaleCreateViewModel
+@{ ViewData["Title"] = "Продажа"; }
+<h1>Оформление продажи</h1>
+<p class="muted">Проверка остатка и проведение выполняются в одной транзакции; статус документа — Completed.</p>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="field">
+        <label asp-for="ProductId"></label>
+        <select asp-for="ProductId" asp-items="ViewBag.Products"></select>
+    </div>
+    <div class="field">
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" />
+    </div>
+    <div class="field">
+        <label asp-for="DiscountPercent"></label>
+        <input asp-for="DiscountPercent" />
+    </div>
+    <button type="submit" class="btn primary">Провести продажу</button>
+</form>

@@ -1,0 +1,19 @@
+@model IncomeViewModel
+@{ ViewData["Title"] = "Приход"; }
+<h1>Приход товара</h1>
+<form asp-action="Income" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="field">
+        <label asp-for="ProductId"></label>
+        <select asp-for="ProductId" asp-items="ViewBag.Products"><option value="">—</option></select>
+    </div>
+    <div class="field">
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" />
+    </div>
+    <div class="field">
+        <label asp-for="SupplierId"></label>
+        <select asp-for="SupplierId" asp-items="ViewBag.Suppliers"><option value="">—</option></select>
+    </div>
+    <button type="submit" class="btn primary">Зарегистрировать</button>
+</form>

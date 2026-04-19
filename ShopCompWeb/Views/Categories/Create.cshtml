@@ -1,0 +1,10 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = "Новая категория";
+}
+
+<h1>Категория</h1>
+<form asp-action="Create" method="post">
+    <partial name="_CategoryFormFields" model="Model" />
+    <button type="submit" class="btn primary">Сохранить</button>
+</form>

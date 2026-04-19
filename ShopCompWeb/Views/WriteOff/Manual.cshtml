@@ -1,0 +1,19 @@
+@model WriteOffViewModel
+@{ ViewData["Title"] = "Списание"; }
+<h1>Ручное списание</h1>
+<form asp-action="Manual" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="field">
+        <label asp-for="ProductId"></label>
+        <select asp-for="ProductId" asp-items="ViewBag.Products"></select>
+    </div>
+    <div class="field">
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" />
+    </div>
+    <div class="field">
+        <label asp-for="Reason"></label>
+        <input asp-for="Reason" />
+    </div>
+    <button type="submit" class="btn warn">Списать</button>
+</form>

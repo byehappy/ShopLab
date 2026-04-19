@@ -1,0 +1,24 @@
+@model IReadOnlyList<CategoryEntity>
+@{
+    ViewData["Title"] = "Категории";
+}
+
+<h1>Категории</h1>
+<p><a class="btn primary" asp-action="Create">Добавить</a></p>
+<table class="data">
+    <thead><tr><th>Id</th><th>Название</th><th>Описание</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Name</td>
+            <td>@(c.Description ?? "—")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@c.Id">Изменить</a> |
+                <a asp-action="Delete" asp-route-id="@c.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

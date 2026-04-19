@@ -1,0 +1,31 @@
+@using ShopCompWeb.Infrastructure
+@model IReadOnlyList<ProductEntity>
+@{
+    ViewData["Title"] = "Остатки";
+}
+
+<h1>Текущие остатки</h1>
+@if (Context.Session.GetString(SessionKeys.Role) == "Менеджер")
+{
+    <form asp-controller="AutoWriteOff" asp-action="RunNow" method="post" class="mb-block">
+        <div class="btn-row">
+            <button type="submit" class="btn outline-warn">Запустить демо-автосписание сейчас</button>
+            <span class="hint">То же правило, что и у фоновой службы (товары с флагом автосписания).</span>
+        </div>
+    </form>
+}
+<table class="data">
+    <thead><tr><th>SKU</th><th>Товар</th><th>Остаток</th><th>Порог</th><th>Цена</th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Sku</td>
+            <td>@p.Name</td>
+            <td>@p.StockQuantity</td>
+            <td>@p.LowStockThreshold</td>
+            <td>@p.SalePrice.ToString("N2")</td>
+        </tr>
+    }
+    </tbody>
+</table>

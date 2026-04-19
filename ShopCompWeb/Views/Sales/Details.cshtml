@@ -1,0 +1,27 @@
+@using ShopCompWeb.Data
+@model SaleEntity
+@{ ViewData["Title"] = "Документ продажи"; }
+
+<h1>Продажа № @Model.Id</h1>
+<p><strong>Статус:</strong> @Model.Status</p>
+<p><strong>Дата:</strong> @Model.SaleDateTime.ToLocalTime()</p>
+<p><strong>Продавец:</strong> @Model.Seller?.Login (@Model.Seller?.FullName)</p>
+<p><strong>Итого:</strong> @Model.TotalAmount.ToString("N2")</p>
+
+<h2>Строки</h2>
+<table class="data compact">
+    <thead><tr><th>Товар</th><th>Кол-во</th><th>Цена</th><th>Скидка %</th><th>Сумма</th></tr></thead>
+    <tbody>
+    @foreach (var line in Model.Lines)
+    {
+        <tr>
+            <td>@line.Product?.Name (@line.Product?.Sku)</td>
+            <td>@line.Quantity</td>
+            <td>@line.UnitPrice.ToString("N2")</td>
+            <td>@line.DiscountPercent.ToString("N2")</td>
+            <td>@line.LineTotal.ToString("N2")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<p class="muted">Для печати документа используйте команду браузера «Печать» (например, Ctrl+P).</p>

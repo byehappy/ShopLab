@@ -426,10 +426,4 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
-/useCase.vsdx
-/analiz-i-diagramma-klassov-magazin.md
-/classvsdx.vsdx
-/dinamicheskoe-modelirovanie-magazin.md
-/obekt-informatizacii-i-use-case.md
-/other.vsdx
-parallelism-lab-report.md
+docs

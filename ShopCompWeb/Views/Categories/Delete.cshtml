@@ -1,0 +1,14 @@
+@model CategoryEntity
+@{
+    ViewData["Title"] = "Удалить категорию";
+}
+
+<h1>Удалить категорию?</h1>
+<p><strong>@Model.Name</strong></p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="btn-row">
+        <button type="submit" class="btn danger">Удалить</button>
+        <a asp-action="Index" class="btn secondary">Отмена</a>
+    </div>
+</form>

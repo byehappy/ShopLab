@@ -1,0 +1,10 @@
+@model ProductEntity
+@{ ViewData["Title"] = "Удалить товар"; }
+<h1>Удалить товар?</h1>
+<p><strong>@Model.Name</strong> (@Model.Sku)</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <div class="btn-row">
+        <button type="submit" class="btn danger">Удалить</button>
+        <a asp-action="Index" class="btn secondary">Отмена</a>
+    </div>
+</form>

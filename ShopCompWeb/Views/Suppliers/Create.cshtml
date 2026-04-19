@@ -1,0 +1,7 @@
+@model SupplierFormViewModel
+@{ ViewData["Title"] = "Поставщик"; }
+<h1>Новый поставщик</h1>
+<form asp-action="Create" method="post">
+    <partial name="_SupplierFormFields" model="Model" />
+    <button type="submit" class="btn primary">Сохранить</button>
+</form>

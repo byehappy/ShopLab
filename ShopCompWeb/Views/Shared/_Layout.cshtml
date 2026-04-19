@@ -1,0 +1,62 @@
+﻿@using ShopCompWeb.Infrastructure
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ShopComp</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" asp-controller="Home" asp-action="Index">ShopComp</a>
+            <nav class="main-nav" aria-label="Основное меню">
+                @if (Context.Session.GetInt32(SessionKeys.UserId) is not null)
+                {
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Index">Главная</a></li>
+                        <li><a asp-controller="Categories" asp-action="Index">Категории</a></li>
+                        <li><a asp-controller="Suppliers" asp-action="Index">Поставщики</a></li>
+                        <li><a asp-controller="Products" asp-action="Index">Товары</a></li>
+                        <li><a asp-controller="Stock" asp-action="Income">Приход</a></li>
+                        <li><a asp-controller="Stock" asp-action="Balances">Остатки</a></li>
+                        <li><a asp-controller="Stock" asp-action="Movements">Движение</a></li>
+                        <li><a asp-controller="Sales" asp-action="Create">Продажа</a></li>
+                        @if (Context.Session.GetString(SessionKeys.Role) == "Менеджер")
+                        {
+                            <li class="nav-manager"><a asp-controller="WriteOff" asp-action="Manual">Списание</a></li>
+                            <li class="nav-manager"><a asp-controller="Reports" asp-action="Turnover">Оборот</a></li>
+                            <li class="nav-manager"><a asp-controller="Reports" asp-action="LowStock">Низкие остатки</a></li>
+                        }
+                        <li class="user"><a asp-controller="Account" asp-action="Profile">@Context.Session.GetString(SessionKeys.Login)</a></li>
+                        <li><a asp-controller="Account" asp-action="Logout">Выход</a></li>
+                    </ul>
+                }
+                else
+                {
+                    <ul>
+                        <li><a asp-controller="Account" asp-action="Login">Вход</a></li>
+                    </ul>
+                }
+            </nav>
+        </div>
+    </header>
+    <div class="wrap">
+        <main>
+            @if (TempData["Message"] is string ok)
+            {
+                <div class="flash success">@ok</div>
+            }
+            @if (TempData["Error"] is string err)
+            {
+                <div class="flash error">@err</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">ShopComp — проект для учёта магазина </div>
+    </footer>
+</body>
+</html>

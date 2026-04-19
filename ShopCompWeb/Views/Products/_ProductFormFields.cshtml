@@ -1,0 +1,30 @@
+@model ProductFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="field">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" />
+</div>
+<div class="field">
+    <label asp-for="Sku"></label>
+    <input asp-for="Sku" />
+</div>
+<div class="field">
+    <label asp-for="CategoryId"></label>
+    <select asp-for="CategoryId" asp-items="ViewBag.Categories"></select>
+</div>
+<div class="field">
+    <label asp-for="SupplierId"></label>
+    <select asp-for="SupplierId" asp-items="ViewBag.Suppliers"></select>
+</div>
+<div class="field">
+    <label asp-for="SalePrice"></label>
+    <input asp-for="SalePrice" />
+</div>
+<div class="field">
+    <label asp-for="LowStockThreshold"></label>
+    <input asp-for="LowStockThreshold" />
+</div>
+<div class="field checkbox">
+    <input asp-for="ParticipateInAutoWriteOff" />
+    <label asp-for="ParticipateInAutoWriteOff"></label>
+</div>

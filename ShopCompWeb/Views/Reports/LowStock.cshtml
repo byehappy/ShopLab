@@ -1,0 +1,27 @@
+@model LowStockReportViewModel
+@{
+    ViewData["Title"] = "Низкие остатки";
+    var products = ViewBag.Products as IReadOnlyList<ProductEntity>;
+}
+<h1>Товары с низким остатком</h1>
+<form asp-action="LowStock" method="post" class="form-row">
+    <div class="field">
+        <label asp-for="Threshold"></label>
+        <input asp-for="Threshold" />
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn primary">Показать</button>
+    </div>
+</form>
+@if (products is not null)
+{
+    <table class="data">
+        <thead><tr><th>SKU</th><th>Товар</th><th>Остаток</th><th>Порог</th></tr></thead>
+        <tbody>
+        @foreach (var p in products)
+        {
+            <tr><td>@p.Sku</td><td>@p.Name</td><td>@p.StockQuantity</td><td>@p.LowStockThreshold</td></tr>
+        }
+        </tbody>
+    </table>
+}

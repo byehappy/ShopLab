@@ -1,0 +1,10 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = "Изменить категорию";
+}
+
+<h1>Изменить категорию</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <partial name="_CategoryFormFields" model="Model" />
+    <button type="submit" class="btn primary">Сохранить</button>
+</form>
